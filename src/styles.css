@@ -34,3 +34,4 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #5
 .topbar .mobile-brand{display:none}
 @media(max-width:800px){.shell-main{background-attachment:scroll;background-position:center top}.topbar .mobile-brand{display:block}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.video-control{position:absolute;z-index:3;right:24px;top:24px;padding:10px 16px;border:1px solid #ffffff99;background:#102d37aa;color:white;border-radius:30px;font-size:12px}

@@ -13,7 +13,7 @@ export default function LabPage({ raw, setRaw, analysis, error, onAnalyze, onExa
       </div>
       <div className="work-grid">
         <section className="editor-panel" aria-labelledby="editor-heading">
-          <div className="panel-title"><div><span className="panel-icon"><FileText size={18} /></span><div><h2 id="editor-heading">输入你的序列</h2><p>支持 A、T、C、G；可直接粘贴 FASTA 文本</p></div></div><span className="subtle-label">01 · INPUT</span></div>
+          <div className="panel-title"><div><span className="panel-icon"><FileText size={18} /></span><div><h2 id="editor-heading">输入你的序列</h2><p>支持多记录 FASTA；每条最多 10,000 bp</p></div></div><span className="subtle-label">01 · INPUT</span></div>
           <label className="field-label" htmlFor="dna-input">DNA 序列 · 5′→3′</label>
           <div className={`editor-wrap ${error ? 'has-error' : ''}`}>
             <textarea id="dna-input" spellCheck="false" value={raw} onChange={event => setRaw(event.target.value)} placeholder="例如 ATGAAACCCGGGTTTTAG" aria-describedby="dna-help dna-error" />
@@ -31,7 +31,7 @@ export default function LabPage({ raw, setRaw, analysis, error, onAnalyze, onExa
           <div className="gc-row"><div><strong>GC 含量</strong><span>G + C 占序列的比例</span></div><b>{analysis.gc.toFixed(1)}<small>%</small></b></div>
           <div className="gc-meter" role="meter" aria-label="GC 含量" aria-valuenow={analysis.gc} aria-valuemin="0" aria-valuemax="100"><span style={{ width: `${analysis.gc}%` }} /></div>
           <Composition analysis={analysis} />
-          <div className="orf-summary"><div className="orf-symbol"><Dna size={18} /></div><div><strong>{analysis.orfs.filter(item => item.complete).length} 个完整 ORF</strong><span>从 ATG 到同框终止密码子</span></div></div>
+          <div className="orf-summary"><div className="orf-symbol"><Dna size={18} /></div><div><strong>{analysis.orfs.filter(item => item.complete).length} 个正向完整 ORF</strong><span>六阅读框结果请进入分析工作台</span></div></div>
         </aside>
       </div>
       <section className="preview-section" aria-labelledby="preview-heading">

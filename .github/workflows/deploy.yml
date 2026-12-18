@@ -33,8 +33,10 @@ jobs:
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
 
-      # History API 路由：把 index.html 复制成 404.html，
-      # 直接访问 /lab /map /guide 时 GitHub Pages 仍能返回应用入口。
+      - name: Algorithm tests
+        run: npm test
+
+      # 新导航使用哈希路由；保留旧 /lab /map /guide 路径的应用入口回退。
       - name: SPA fallback
         run: cp dist/index.html dist/404.html
 

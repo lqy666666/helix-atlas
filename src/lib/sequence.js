@@ -2,6 +2,7 @@ export const EXAMPLES = [
   { name: '短序列练习', description: '从起始密码子到终止密码子的完整 ORF', sequence: 'ATGAAACCCGGGTTTTAG' },
   { name: '双片段样本', description: '观察多个起始位点和阅读框', sequence: 'GGGATGAAACCCGGGTTTTAGCGTACGATGCTGAAATGA' },
   { name: 'GC 丰富样本', description: '对比碱基组成与 GC 含量', sequence: 'GCGCGCATGCCCGGCGCGATCGGGTAA' },
+  { name: '酶切与翻译样本', description: '完整 ORF 与 EcoRI、BamHI、HindIII 位点的组合教学样本', sequence: 'ATGAAACCCGGGTTTTAGGAATTCTGGATCCAAGCTT' },
 ];
 
 export const BASES = ['A', 'T', 'C', 'G'];
@@ -18,16 +19,14 @@ export function parseSequence(raw) {
 
 export function findOrfs(sequence) {
   const orfs = [];
-  for (let start = 0; start <= sequence.length - 3; start += 1) {
-    if (sequence.slice(start, start + 3) !== 'ATG') continue;
+  for (let frame = 0; frame < 3; frame++) {
     let stop = -1;
-    for (let cursor = start + 3; cursor <= sequence.length - 3; cursor += 3) {
-      if (STOPS.has(sequence.slice(cursor, cursor + 3))) {
-        stop = cursor + 3;
-        break;
-      }
+    const end = frame + Math.floor((sequence.length - frame) / 3) * 3;
+    for (let cursor = end - 3; cursor >= frame; cursor -= 3) {
+      const codon = sequence.slice(cursor, cursor + 3);
+      if (STOPS.has(codon)) stop = cursor + 3;
+      if (codon === 'ATG') orfs.push({ start: cursor, end: stop < 0 ? end : stop, frame, complete: stop >= 0 });
     }
-    orfs.push({ start, end: stop < 0 ? sequence.length : stop, frame: start % 3, complete: stop >= 0 });
   }
   return orfs.sort((a, b) => Number(b.complete) - Number(a.complete) || (b.end - b.start) - (a.end - a.start) || a.start - b.start);
 }

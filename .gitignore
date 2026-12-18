@@ -10,6 +10,9 @@ dist-ssr/
 work/
 reference/
 
+# 本地课程论文草稿不随应用发布
+/paper/
+
 # 日志与环境变量
 *.log
 npm-debug.log*

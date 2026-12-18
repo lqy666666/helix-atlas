@@ -4,6 +4,7 @@ import Brand from './Brand.jsx';
 const navigation = [
   { path: '/lab', label: '序列实验室', icon: FlaskConical },
   { path: '/map', label: '序列图谱', icon: ChartNoAxesCombined },
+  { path: '/analysis', label: '分析工作台', icon: Dna },
   { path: '/guide', label: '学习指南', icon: BookOpen },
 ];
 
@@ -32,7 +33,7 @@ export default function Shell({ route, onNavigate, children }) {
           <div className="breadcrumb"><span>HELIX ATLAS</span><ChevronRight size={14} /><strong>{navigation.find(item => item.path === route)?.label}</strong></div>
         </header>
         <nav className="mobile-nav" aria-label="移动端主导航">
-          {navigation.map(({ path, label, icon: Icon }) => <button key={path} type="button" className={route === path ? 'active' : ''} onClick={() => onNavigate(path)}><Icon size={17} /><span>{label}</span></button>)}
+          {navigation.map(({ path, label, icon: Icon }) => <button key={path} type="button" className={route === path ? 'active' : ''} aria-current={route === path ? 'page' : undefined} onClick={() => onNavigate(path)}><Icon size={17} /><span>{label}</span></button>)}
         </nav>
         <main>{children}</main>
         <footer className="site-footer"><span>HELIX ATLAS · 生物医学教学项目</span><span>示例分析仅供学习，不用于临床判断</span></footer>

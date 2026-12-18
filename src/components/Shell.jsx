@@ -1,11 +1,13 @@
-import { BookOpen, ChartNoAxesCombined, ChevronRight, Dna, FlaskConical } from 'lucide-react';
+import { Activity, BookOpen, ChartNoAxesCombined, ChevronRight, Dna, FlaskConical, Scissors } from 'lucide-react';
 import Brand from './Brand.jsx';
 
 const navigation = [
-  { path: '/lab', label: '序列实验室', icon: FlaskConical },
-  { path: '/map', label: '序列图谱', icon: ChartNoAxesCombined },
-  { path: '/analysis', label: '分析工作台', icon: Dna },
-  { path: '/guide', label: '学习指南', icon: BookOpen },
+  { path: '/lab', label: '序列管理', icon: FlaskConical, group: '数据准备' },
+  { path: '/map', label: '双链图谱', icon: ChartNoAxesCombined, group: '可视化探索' },
+  { path: '/orf', label: 'ORF 与翻译', icon: Dna, group: '专业分析' },
+  { path: '/digest', label: '模拟酶切', icon: Scissors, group: '专业分析' },
+  { path: '/gc', label: 'GC 分析', icon: Activity, group: '专业分析' },
+  { path: '/guide', label: '学习指南', icon: BookOpen, group: '教学帮助' },
 ];
 
 export default function Shell({ route, onNavigate, children }) {
@@ -15,11 +17,12 @@ export default function Shell({ route, onNavigate, children }) {
         <button className="brand-button" type="button" onClick={() => onNavigate('/')} aria-label="返回首页"><Brand /></button>
         <div className="sidebar-caption">DNA SEQUENCE STUDIO</div>
         <nav className="sidebar-nav" aria-label="主导航">
-          {navigation.map(({ path, label, icon: Icon }) => (
+          {navigation.map(({ path, label, icon: Icon, group }, index) => <div key={path}>
+            {navigation[index - 1]?.group !== group && <p className="nav-group-label">{group}</p>}
             <button key={path} type="button" className={`nav-item ${route === path ? 'active' : ''}`} onClick={() => onNavigate(path)} aria-current={route === path ? 'page' : undefined}>
               <Icon size={18} strokeWidth={1.8} /><span>{label}</span>{route === path ? <ChevronRight size={15} /> : null}
             </button>
-          ))}
+          </div>)}
         </nav>
         <div className="sidebar-bottom">
           <div className="sidebar-mark"><Dna size={32} strokeWidth={1.2} /></div>

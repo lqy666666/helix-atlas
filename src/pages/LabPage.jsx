@@ -31,7 +31,7 @@ export default function LabPage({ raw, setRaw, analysis, error, onAnalyze, onExa
           <div className="gc-row"><div><strong>GC 含量</strong><span>G + C 占序列的比例</span></div><b>{analysis.gc.toFixed(1)}<small>%</small></b></div>
           <div className="gc-meter" role="meter" aria-label="GC 含量" aria-valuenow={analysis.gc} aria-valuemin="0" aria-valuemax="100"><span style={{ width: `${analysis.gc}%` }} /></div>
           <Composition analysis={analysis} />
-          <div className="orf-summary"><div className="orf-symbol"><Dna size={18} /></div><div><strong>{analysis.orfs.filter(item => item.complete).length} 个正向完整 ORF</strong><span>六阅读框结果请进入分析工作台</span></div></div>
+          <div className="orf-summary"><div className="orf-symbol"><Dna size={18} /></div><div><strong>{analysis.orfs.filter(item => item.complete).length} 个正向完整 ORF</strong><span>六阅读框结果请进入 ORF 与翻译</span></div></div>
         </aside>
       </div>
       <section className="preview-section" aria-labelledby="preview-heading">

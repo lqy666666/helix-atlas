@@ -24,7 +24,8 @@ function currentRoute() {
 }
 
 export default function App() {
-  const [route, setRoute] = useState(currentRoute);
+  // Every document visit starts at the video entrance, including deep links.
+  const [route, setRoute] = useState('/');
   const [dataset, setDataset] = useState(loadDataset);
   const { records, index: recordIndex } = dataset;
   const [raw, setRaw] = useState(() => records.map(item => fasta(item.name, item.sequence)).join(''));
@@ -36,10 +37,19 @@ export default function App() {
   const analysis = useMemo(() => analyzeSequence(committed), [committed]);
 
   useEffect(() => {
+    const showEntrance = () => {
+      window.history.replaceState({}, '', `${BASE}/`);
+      setRoute('/');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    };
+    showEntrance();
+    // Returning from another site may restore this document from the back/forward cache.
+    const onPageShow = event => { if (event.persisted) showEntrance(); };
     const onPop = () => setRoute(currentRoute());
+    window.addEventListener('pageshow', onPageShow);
     window.addEventListener('popstate', onPop);
     window.addEventListener('hashchange', onPop);
-    return () => { window.removeEventListener('popstate', onPop); window.removeEventListener('hashchange', onPop); };
+    return () => { window.removeEventListener('pageshow', onPageShow); window.removeEventListener('popstate', onPop); window.removeEventListener('hashchange', onPop); };
   }, []);
 
   function navigate(path) {
